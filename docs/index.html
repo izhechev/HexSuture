@@ -229,7 +229,7 @@ a:hover { color: #172f25; }
   .step { min-height: 63px; }
   .evidence { min-height: 0; }
 }
-</style>
+.case-object{margin:0;text-align:center;color:#43554b;font:12px monospace}.case-object canvas{display:block;width:min(280px,80vw);height:145px}.case-object figcaption{border-top:1px solid #aeb8ac;padding-top:7px}</style>
 </head>
 <body>
 <header class="wrap top">
@@ -242,7 +242,7 @@ a:hover { color: #172f25; }
 <main class="wrap">
   <div class="intro">
     <div><h1>Windows incident replay</h1><p>Follow a HexSuture case from a Defender scan to a backup restore. See what Defender handled and what still needs review.</p></div>
-    <span class="mode">Synthetic Windows case</span>
+    <figure class="case-object"><canvas id="case-scene" aria-hidden="true"></canvas><figcaption>Synthetic Windows case · Five stages</figcaption></figure>
   </div>
   <section class="console" aria-label="Incident walkthrough" id="walkthrough">
     <div class="console-head">
@@ -403,5 +403,5 @@ play.addEventListener("click", () => {
   schedule();
 });
 </script>
-</body>
+<script type="module" src="./scene.js"></script></body>
 </html>
