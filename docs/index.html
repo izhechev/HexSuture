@@ -174,62 +174,42 @@ video {
 }
 @media (prefers-reduced-motion: reduce) { .progress span { transition: none; } }
 
-/* Incident report layout */
+/* Dark Aero desktop and case viewer */
 :root {
-  color-scheme: light;
-  scrollbar-color: #90836d var(--back);
-  --back: #eee9dd;
-  --panel: #fcfaf4;
-  --raised: #f0ebdd;
-  --ink: #242a24;
-  --muted: #565c4f;
-  --line: #c9c4b5;
-  --mint: #285d46;
-  --sand: #793b24;
-  --blue: #30594d;
+  color-scheme: dark;
+  --back: #070e0a; --panel: #111d18; --ink: #f0f7ef; --muted: #becfc3;
+  --line: #40564a; --mint: #bcf68c; --blue: #a2dcbd;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
 }
-::selection { background: #d3e2d4; color: var(--ink); }
-a:hover { color: #172f25; }
-.top { min-height: 64px; border-bottom: 2px solid var(--ink); }
-.brand mark { background: var(--ink); color: #f7f5e9; border: 0; border-radius: 2px; }
-.intro { padding-block: clamp(26px, 5vw, 58px) 25px; }
-.intro h1, .evidence h2, .video-copy h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.05em; }
-.mode { color: #66472a; background: #f4e3c9; border-color: #b79363; border-radius: 2px; }
-.mode::before { background: currentColor; }
-.console { border-radius: 3px; border-top: 3px solid var(--mint); }
-.console-head, .console-foot { background: var(--raised); }
-.console-body { display: block; min-height: 0; }
-.steps {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0;
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: var(--panel);
+body { background: var(--back) url("./assets/aero-desktop.webp") center top / 100% auto no-repeat; }
+.top { min-height: 56px; }
+.brand mark { border-radius: 50%; color: #e9ffcf; border-color: #9ebb9e; background: radial-gradient(at 35% 20%, #8aaf87, #23553f 49%, #102c22 60%, #628969); }
+.intro { min-height: clamp(240px,25vw,370px); justify-content: flex-end; align-items: center; }
+.intro > div { width: 52%; text-shadow: 0 2px 6px #000; }
+.intro h1 { font-weight: 400; font-size: clamp(38px,4.6vw,68px); }
+.intro p { color: #e4eee6; }
+.console { border: 5px solid #576d6099; outline: 1px solid #8b9e8d; background: #101914f5; box-shadow: inset 0 0 0 1px #141d17, 0 12px 38px #0009; }
+.console-head, .console-foot { background: linear-gradient(#38483e, #27352c 48%, #19271e 50%, #25372a); }
+.steps { background: #15241b; }
+.step { border-radius: 4px; }
+.step[aria-current="step"], .switches [aria-pressed="true"] { border-color: #7d9e75; color: #f2ffe9; background: linear-gradient(#485e42,#263e29); }
+.step[aria-current="step"] .step-no { background: #b7e895; border-color: #b7e895; }
+.action { background: linear-gradient(#35463a,#1e2b23); border-color: #718775; box-shadow: inset 0 1px #ffffff20; }
+.action:hover { background: #394e3d; }
+.action.primary { color: #f6fff1; background: linear-gradient(#608649,#365e2c 50%,#284b22 51%,#396335); border-color: #94b883; }
+.action.primary:hover { background: #426d37; }
+.evidence h2, .video-copy h2 { font-weight: 450; }
+.callout, .restore { background: #17291f; }
+.good { background: #28412c; color: #c2efb0; }
+.case-object { margin: 0; padding: 8px 14px; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+.case-object canvas { width: 85px; height: 54px; }
+@media (max-width:780px) {
+  body { background-size: auto 430px; background-position: 28% top; }
+  .intro { min-height: 275px; justify-content: flex-end; align-items: flex-start; }
+  .intro > div { width: min(100%,520px); padding: 12px; background: #0a160de8; border-left: 2px solid #95c779; }
+  .top { background: #0b130ded; }
 }
-.steps li + li { margin: 0; border-left: 1px solid var(--line); }
-.step { border: 0; border-bottom: 3px solid transparent; border-radius: 0; min-height: 72px; }
-.step:hover { background: var(--raised); }
-.step[aria-current="step"] { border-color: var(--mint); background: #e4ede0; }
-.step[aria-current="step"] .step-no { color: white; }
-.evidence { min-height: 310px; padding: clamp(17px, 4vw, 44px); }
-.sheet, .restore { border-radius: 2px; }
-.record:nth-child(even), .restore { background: #f2efe5; }
-.callout { background: #edf0e5; border-left: 3px solid var(--mint); border-radius: 0; }
-.action { border-color: #817f71; border-radius: 3px; }
-.action:hover { background: #e1e7d9; }
-.action.primary { color: white; }
-.action.primary:hover { background: #204c39; }
-.action:disabled { color: #62685d; }
-.switches [aria-pressed="true"], .good { color: #214f39; background: #deeddb; border-color: #688774; }
-.warn { color: #793b24; background: #f6e1d3; }
-.info { color: #254c5a; background: #dfebed; }
-@media (max-width: 780px) {
-  .step { min-height: 63px; }
-  .evidence { min-height: 0; }
-}
-.case-object{margin:0;text-align:center;color:#43554b;font:12px monospace}.case-object canvas{display:block;width:min(280px,80vw);height:145px}.case-object figcaption{border-top:1px solid #aeb8ac;padding-top:7px}</style>
+</style>
 </head>
 <body>
 <header class="wrap top">
@@ -242,7 +222,7 @@ a:hover { color: #172f25; }
 <main class="wrap">
   <div class="intro">
     <div><h1>Windows incident replay</h1><p>Follow a HexSuture case from a Defender scan to a backup restore. See what Defender handled and what still needs review.</p></div>
-    <figure class="case-object"><canvas id="case-scene" aria-hidden="true"></canvas><figcaption>Synthetic Windows case · Five stages</figcaption></figure>
+
   </div>
   <section class="console" aria-label="Incident walkthrough" id="walkthrough">
     <div class="console-head">
@@ -265,7 +245,8 @@ a:hover { color: #172f25; }
 <section id="recovery" aria-labelledby="recovery-title" hidden><p class="case-meta"><span>LAB-PC</span><span>Controlled Folder Access and backup verification</span></p><h2 id="recovery-title">Which files can be restored?</h2><p class="explain">HexSuture linked 6 audited and 4 blocked writes to a Defender ransomware alert. Compare the two backup checks.</p><div class="switches" role="group" aria-label="Backup copies"><button class="action" type="button" data-restore aria-pressed="true">Original backup</button><button class="action" type="button" data-restore aria-pressed="false">Altered backup</button></div><div class="restore" aria-live="polite"><div class="restore-head"><strong>20 of 20 files verified</strong><span>SHA-256 verification</span></div><div aria-hidden="true" class="blocks"><span title="documents/report-00.txt · Verified">✓</span><span title="documents/report-01.txt · Verified">✓</span><span title="documents/report-02.txt · Verified">✓</span><span title="documents/report-03.txt · Verified">✓</span><span title="documents/report-04.txt · Verified">✓</span><span title="documents/report-05.txt · Verified">✓</span><span title="documents/report-06.txt · Verified">✓</span><span title="documents/report-07.txt · Verified">✓</span><span title="documents/report-08.txt · Verified">✓</span><span title="documents/report-09.txt · Verified">✓</span><span title="documents/report-10.txt · Verified">✓</span><span title="documents/report-11.txt · Verified">✓</span><span title="documents/report-12.txt · Verified">✓</span><span title="documents/report-13.txt · Verified">✓</span><span title="documents/report-14.txt · Verified">✓</span><span title="documents/report-15.txt · Verified">✓</span><span title="documents/report-16.txt · Verified">✓</span><span title="documents/report-17.txt · Verified">✓</span><span title="documents/report-18.txt · Verified">✓</span><span title="documents/report-19.txt · Verified">✓</span></div><p class="detail">Every restored file matched the expected SHA-256.</p></div><div class="restore" aria-live="polite" hidden><div class="restore-head"><strong>19 of 20 files verified</strong><span>SHA-256 verification</span></div><div aria-hidden="true" class="blocks"><span title="documents/report-00.txt · Verified">✓</span><span title="documents/report-01.txt · Verified">✓</span><span title="documents/report-02.txt · Verified">✓</span><span title="documents/report-03.txt · Verified">✓</span><span class="mismatch" title="documents/report-04.txt · Withheld">!</span><span title="documents/report-05.txt · Verified">✓</span><span title="documents/report-06.txt · Verified">✓</span><span title="documents/report-07.txt · Verified">✓</span><span title="documents/report-08.txt · Verified">✓</span><span title="documents/report-09.txt · Verified">✓</span><span title="documents/report-10.txt · Verified">✓</span><span title="documents/report-11.txt · Verified">✓</span><span title="documents/report-12.txt · Verified">✓</span><span title="documents/report-13.txt · Verified">✓</span><span title="documents/report-14.txt · Verified">✓</span><span title="documents/report-15.txt · Verified">✓</span><span title="documents/report-16.txt · Verified">✓</span><span title="documents/report-17.txt · Verified">✓</span><span title="documents/report-18.txt · Verified">✓</span><span title="documents/report-19.txt · Verified">✓</span></div><p class="detail"><code>documents/report-04.txt</code> withheld because its SHA-256 changed.</p><dl class="hashes"><dt>Expected</dt><dd><code>9db45902eab6ea2e8194f862bd8f9a3921a93d3b6fa5c44ec7998c1af7d17383</code></dd><dt>Found</dt><dd><code>5b27f35fe14a67edfaa0604010b1ffb99f8f8206d946a5d57949e22039f31396</code></dd></dl></div></section>
       </div>
     </div>
-    <div class="console-foot">
+    <figure class="case-object"><canvas id="case-scene" aria-hidden="true"></canvas><figcaption>Synthetic Windows case · Five stages</figcaption></figure>
+<div class="console-foot">
       <span class="foot-status" id="step-status" role="status">Step 1 of 5</span>
       <div class="controls">
         <button class="action" id="previous" type="button" disabled>Previous</button>
