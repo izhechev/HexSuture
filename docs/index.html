@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111a2e">
+<meta name="theme-color" content="#eee9dd">
 <title>HexSuture | Windows incident replay</title>
 <meta name="description" content="Explore a synthetic HexSuture case from a Microsoft Defender scan to a verified file restore.">
 <meta property="og:type" content="website">
@@ -173,6 +173,62 @@ video {
   .source-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .progress span { transition: none; } }
+
+/* Incident report layout */
+:root {
+  color-scheme: light;
+  scrollbar-color: #90836d var(--back);
+  --back: #eee9dd;
+  --panel: #fcfaf4;
+  --raised: #f0ebdd;
+  --ink: #242a24;
+  --muted: #565c4f;
+  --line: #c9c4b5;
+  --mint: #285d46;
+  --sand: #793b24;
+  --blue: #30594d;
+}
+::selection { background: #d3e2d4; color: var(--ink); }
+a:hover { color: #172f25; }
+.top { min-height: 64px; border-bottom: 2px solid var(--ink); }
+.brand mark { background: var(--ink); color: #f7f5e9; border: 0; border-radius: 2px; }
+.intro { padding-block: clamp(26px, 5vw, 58px) 25px; }
+.intro h1, .evidence h2, .video-copy h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.05em; }
+.mode { color: #66472a; background: #f4e3c9; border-color: #b79363; border-radius: 2px; }
+.mode::before { background: currentColor; }
+.console { border-radius: 3px; border-top: 3px solid var(--mint); }
+.console-head, .console-foot { background: var(--raised); }
+.console-body { display: block; min-height: 0; }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.steps li + li { margin: 0; border-left: 1px solid var(--line); }
+.step { border: 0; border-bottom: 3px solid transparent; border-radius: 0; min-height: 72px; }
+.step:hover { background: var(--raised); }
+.step[aria-current="step"] { border-color: var(--mint); background: #e4ede0; }
+.step[aria-current="step"] .step-no { color: white; }
+.evidence { min-height: 310px; padding: clamp(17px, 4vw, 44px); }
+.sheet, .restore { border-radius: 2px; }
+.record:nth-child(even), .restore { background: #f2efe5; }
+.callout { background: #edf0e5; border-left: 3px solid var(--mint); border-radius: 0; }
+.action { border-color: #817f71; border-radius: 3px; }
+.action:hover { background: #e1e7d9; }
+.action.primary { color: white; }
+.action.primary:hover { background: #204c39; }
+.action:disabled { color: #62685d; }
+.switches [aria-pressed="true"], .good { color: #214f39; background: #deeddb; border-color: #688774; }
+.warn { color: #793b24; background: #f6e1d3; }
+.info { color: #254c5a; background: #dfebed; }
+@media (max-width: 780px) {
+  .step { min-height: 63px; }
+  .evidence { min-height: 0; }
+}
 </style>
 </head>
 <body>
